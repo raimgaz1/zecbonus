@@ -1,0 +1,9 @@
+{
+  "name": "zecbonus",
+  "version": "1.0.0",
+  "description": "Private Zcash payments + loyalty bonuses for car service stations (ZIP-321 payment requests)",
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test test/*.mjs", "start": "npx --yes http-server -p 8080 ." },
+  "dependencies": {}
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZecBonus — приватные платежи Zcash и бонусы для СТО</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Z</div>
+  <div><h1>ZecBonus</h1><p>Приватная оплата в Zcash и бонусы для автосервиса</p></div>
+  <span class="net" id="net">testnet</span>
+</header>
+<main>
+  <section class="card" id="settings">
+    <h2>1. Настройки СТО</h2>
+    <label>Название СТО <input id="shopName" value="СТО Демо"></label>
+    <label>Защищённый адрес СТО (Unified или Sapling)
+      <input id="shopAddr" spellcheck="false"></label>
+    <div class="hint" id="addrInfo"></div>
+    <label>Курс: тенге за 1 ZEC <input id="rate" type="number" value="250000" min="1"></label>
+  </section>
+
+  <section class="card" id="newInvoice">
+    <h2>2. Новый счёт</h2>
+    <div class="row">
+      <label>Код клиента <input id="client" maxlength="12"></label>
+      <button class="ghost" id="genCode" type="button">Новый клиент</button>
+    </div>
+    <label>Услуга
+      <select id="service"><option>Замена масла</option><option>Диагностика</option><option>Шиномонтаж</option><option>Замена тормозных колодок</option></select></label>
+    <div class="row">
+      <label>Цена, ₸ <input id="price" type="number" value="25000" min="1"></label>
+      <label>Пробег, км <input id="mileage" type="number" value="84000" min="0"></label>
+    </div>
+    <button id="create" type="button">Создать счёт и QR</button>
+    <div class="err" id="err"></div>
+  </section>
+
+  <section class="card hidden" id="invoice">
+    <h2>3. Счёт для клиента</h2>
+    <div class="inv">
+      <div id="qr" class="qr"></div>
+      <div class="meta">
+        <div class="big"><span id="zec"></span> ZEC</div>
+        <div id="kzt" class="muted"></div>
+        <div><b>Счёт:</b> <span id="invId"></span></div>
+        <div><b>Memo (зашифровано в транзакции):</b><br><code id="memo"></code></div>
+        <div class="status" id="status"></div>
+      </div>
+    </div>
+    <label>Платёжный запрос ZIP-321 <textarea id="uri" readonly rows="3"></textarea></label>
+    <div class="row">
+      <button class="ghost" id="copy" type="button">Копировать ссылку</button>
+      <button id="paid" type="button">Оплата пришла в кошелёк СТО</button>
+    </div>
+    <div class="ok hidden" id="result"></div>
+  </section>
+
+  <section class="card" id="clients">
+    <h2>4. Клиенты и бонусы</h2>
+    <table><thead><tr><th>Код</th><th>Бонусы</th><th>Визиты</th><th>Следующая замена масла</th></tr></thead><tbody id="tbody"></tbody></table>
+    <button class="ghost" id="reset" type="button">Очистить демо-данные</button>
+  </section>
+
+  <section class="card" id="checker">
+    <h2>5. Проверка платёжной ссылки zcash:</h2>
+    <textarea id="checkIn" rows="3" spellcheck="false" placeholder="zcash:...?amount=...&memo=..."></textarea>
+    <button class="ghost" id="check" type="button">Разобрать</button>
+    <pre id="checkOut"></pre>
+  </section>
+
+  <section class="card privacy">
+    <h2>Что остаётся приватным</h2>
+    <ul>
+      <li>Клиент известен только по случайному коду, без телефона и имени.</li>
+      <li>Сумма, адрес и memo с номером счёта видны только СТО и клиенту: это защищённая (shielded) транзакция Zcash.</li>
+      <li>Приложение работает целиком в браузере: ничего не отправляется на сервер, ключи не нужны.</li>
+    </ul>
+  </section>
+</main>
+<footer>ZecBonus · Zcash Build Weekend Kazakhstan 2026 · MIT</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
